@@ -1,7 +1,9 @@
 import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-const themeCss = readFileSync("src/styles/theme.css", "utf8");
+// next to this file, so the test runs from any working directory
+const themeCss = readFileSync(join(import.meta.dirname, "theme.css"), "utf8");
 
 // These opaque pairs cover the page, cards, inputs and the primary action
 // as used by style.css. Overlay and image backgrounds need different checks.
